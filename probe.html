@@ -1,11 +1,10 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>probe</title>
-<body style="background:#111;color:#fff;font:20px sans-serif;padding:40px">
-<h1 id="status">Загрузка…</h1>
+<pre id="o">loading</pre>
 <script>
-setTimeout(function(){
-  location.href = 'view-source:http://127.0.0.1:8765/index.html';
-}, 500);
+fetch('http://127.0.0.1:8765/index.html')
+  .then(function(r){ return r.text(); })
+  .then(function(t){ document.getElementById('o').textContent = t; })
+  .catch(function(e){ document.getElementById('o').textContent = 'ERROR ' + e; });
 </script>
-</body>
